@@ -27,7 +27,7 @@
 :root {
   --color-default: #2A2623;
   --color-primary: #FFFC00;
-  --color-secondary: #609D0F;
+  --color-secondary: #0A3C90;
   --color-background: #F1EEED;
 
   --font-family-sans: "BaWueSans", sans-serif;
@@ -381,6 +381,13 @@ a:hover, a:focus {
   color: var(--color-default);
 }
 
+/* Specific highlight for simple links */
+a:where(.icon, .intext, .link-line):hover:not(.helper),
+a:where(.icon, .intext, .link-line):focus:not(.helper) {
+  display: block;
+  background-color: var(--color-primary);
+}
+
 a.icon:hover {
   color: var(--color-default);
 }
@@ -500,32 +507,48 @@ a.icon:hover {
   position: initial;
   color: var(--color-default);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 4px 12px;
+  gap: 12px;
+  padding: 4px 16px 4px 12px;
   border-radius: 4px;
 }
 
 .menu-tab-row .menu-tab:hover .link-menu-tab {
   color: var(--color-default);
-  background-color: var(--color-background);
+}
+
+.menu-tab-row .menu-tab:hover:not(.is-selected) .link-menu-tab .text {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .menu-tab-row .menu-tab.is-selected .link-menu-tab {
   color: white;
   background-color: var(--color-default);
+  transition: none;
+}
+
+.menu-tab-row .menu-tab.is-selected:hover .link-menu-tab {
+  color: var(--color-default);
+  background-color: var(--color-background);
 }
 
 .menu-tab-row .menu-tab .link-menu-tab .text {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: bold;
   font-family: var(--font-family-sans);
 }
 
 .menu-tab-row .menu-tab .link-menu-tab [class^="ic-"] {
-  display: none;
+  position: initial;
+  font-size: 24px;
+}
+
+.menu-tab-row .menu-tab .link-menu-tab .ic-ic-lupe {
+  font-size: 22px;
 }
 
 .menu-tab-row .menu-tab:focus .link-menu-tab {
@@ -542,11 +565,6 @@ a.icon:hover {
 
 .shrink .menu-tab-row .menu-tab {
   height: 80px;
-}
-
-.menu-tab-row .menu-tab .link-menu-tab [class^="ic-"], .menu-tab-row .menu-tab .link-menu-tab [class*=" ic-"] {
-  top: -30px;
-  left: calc(50% - 16px);
 }
 
 .header-menu {
@@ -1103,10 +1121,6 @@ a[class*=js-expander] [class*=ic-] {
   font-size: 16px;
 }
 
-.search-filtered .table.list table {
-  background: #fffef9;
-}
-
 .detail .search-filtered .table {
   background: var(--color-background);
 }
@@ -1612,6 +1626,10 @@ ul.select2-results__options {
 }
 
 /* footer */
+footer {
+  margin-top: 0;
+}
+
 footer .footer {
   padding: 0;
   background-color: var(--color-default);
@@ -2199,7 +2217,7 @@ footer .footer a:focus-visible > span, footer .footer a:focus-visible > img {
   width: 100%;
   padding: 8px 16px;
   border-radius: 6px;
-  background-color: var(--color-secondary);
+  background-color: var(--color-default);
   font-family: var(--font-family-serif);
 }
 
