@@ -382,10 +382,13 @@ a:hover, a:focus {
 }
 
 /* Specific highlight for simple links */
-a:where(.icon, .intext, .link-line):hover:not(.helper),
-a:where(.icon, .intext, .link-line):focus:not(.helper) {
-  display: block;
+a:where(.icon, .intext, .link-line):hover:not(.helper, footer *, .paging *),
+a:where(.icon, .intext, .link-line):focus:not(.helper, footer *, .paging *) {
   background-color: var(--color-primary);
+}
+a:where(.icon, .intext, .link-line):hover:not(.helper, footer *, .paging *, .catalog *),
+a:where(.icon, .intext, .link-line):focus:not(.helper, footer *, .paging *, .catalog *) {
+  display: block;
 }
 
 a.icon:hover {
