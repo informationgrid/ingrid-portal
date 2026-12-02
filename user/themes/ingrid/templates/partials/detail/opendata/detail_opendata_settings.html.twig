@@ -12,16 +12,19 @@
 {% set partners = partners %}
 {% set isInspire = false %}
 {% set isOpendata = false %}
+{% set isIZG = false %}
 {% set hasAccessConstraint = false %}
 {% set isHVD = false %}
 
 {% for keyword in hit.keywords %}
     {% set value = keyword.term %}
-    {% switch value %}
+    {% switch value|lower %}
         {% case 'opendata' or 'opendataident' %}
             {% set isOpendata = true %}
         {% case 'inspire' or 'inspireidentifiziert'  %}
             {% set isInspire = true %}
+        {% case 'izg-relevant' %}
+            {% set isIZG = true %}
     {% endswitch %}
 {% endfor %}
 
