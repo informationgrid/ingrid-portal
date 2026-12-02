@@ -94,7 +94,7 @@
 {% endmacro %}
 
 {% macro render_hit_searchterm (isInspire, isOpendata, isSecure, isHVD, isIZG, folderNames) %}
-    {% if isInspire or isOpendata or isSecure or folderNames is not empty %}
+    {% if isInspire or isOpendata or isSecure or isIZG or folderNames is not empty %}
         <div class="icon--info">
         {% if isSecure %}
             <div class="helper icon info">
