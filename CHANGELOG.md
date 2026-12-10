@@ -1,3 +1,10 @@
+# Changelog
+
+## 8.5.3 (10.12.2026)
+
+### Features
+
+* Editor: Schlagwort IZG-relevant als Merkmal anlegen (#9364)
 
 ## 8.5.2 (12.11.2026)
 
