@@ -16,8 +16,9 @@
         {{ hit_macros.render_label_text_row("SEARCH_DETAIL.T011_OBJ_GEO_HIERARCHY_LEVEL"|t, metaInfoRefs.hierarchyLevel) }}
     {% endif %}
 {# RDF Darstellung  #}
-    {% if displayRDFXML and rdf_url %}
-        {{ hit_macros.render_label_link("COMMON.RDF_LINK_LABEL"|t, "COMMON.RDF_LINK_LABEL"|t, rdf_url ~ uuid, "download" ) }}
+    {% set rdf_link = displayRDFXML and rdf_url ? rdfLink(uuid, catalog_id, record_id) : null %}
+    {% if rdf_link %}
+        {{ hit_macros.render_label_link("COMMON.RDF_LINK_LABEL"|t, "COMMON.RDF_LINK_LABEL"|t, rdf_link, "download" ) }}
     {% endif %}
 {# Ansprechpartner (Metadatum) #}
     {% include 'partials/detail/opendata/parts/metadata_info/metadata_info_metadatum.html.twig' ignore missing %}
