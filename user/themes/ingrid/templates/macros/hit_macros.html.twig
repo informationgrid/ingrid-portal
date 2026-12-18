@@ -442,7 +442,13 @@
         <div class="sub-section">
             <div class="table table--lined">
                 <a class="anchor" id="{{ hash }}_contact-{{ num }}"></a>
-                <h5>{{ role_name }}</h5>
+                <h5>
+                    {% if role_name %}
+                        {{ role_name }}
+                    {% elseif role %}
+                        {{ role }}
+                    {% endif %}
+                </h5>
                 <table>
                     <tr>
                         <td>

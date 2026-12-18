@@ -1,5 +1,7 @@
-{# Zeitbezug #}
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+{% import 'macros/hit_macros_opendata.html.twig' as hit_macros_opendata %}
 
+{# Zeitbezug #}
 {% if hasTimeData %}
     <div class="sub-section">
         <a class="anchor" {% if isTimeInDescription %}id="{{ hash_description }}_time_reference"{% else %}id="{{ hash_time }}_time_reference"{% endif %}></a>

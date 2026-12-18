@@ -1,5 +1,7 @@
-{# Raumbezug #}
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+{% import 'macros/hit_macros_opendata.html.twig' as hit_macros_opendata %}
 
+{# Raumbezug #}
 <div class="section">
     <a class="anchor" id="{{ hash_area }}"></a>
     {{ hit_macros.render_title("SEARCH_DETAIL.SPACIAL_REFERENCE_TAB"|t)}}

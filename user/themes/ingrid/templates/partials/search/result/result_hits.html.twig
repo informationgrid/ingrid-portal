@@ -2,15 +2,13 @@
 
 {% for hit in search_result.hits %}
     {% if hit %}
-        {% if (hit.datatypes) %}
-            {% if 'address' in hit.datatypes %}
-                {% include 'partials/search/result/address/result_address.html.twig' with {hit:hit, counter: loop.index0} %}
-            {% elseif 'www' in hit.datatypes %}
-                {% include 'partials/search/result/www/result_www.html.twig' with {hit:hit} %}
-            {% else %}
-                {% include 'partials/search/result/metadata/result_metadata.html.twig' with {hit:hit, counter: loop.index0} %}
-            {% endif %}
-        {% else %}
+        {% if 'address' in hit.datatypes or hit.address %}
+            {% include 'partials/search/result/address/result_address.html.twig' with {hit:hit, counter: loop.index0} %}
+        {% elseif 'www' in hit.datatypes %}
+            {% include 'partials/search/result/www/result_www.html.twig' with {hit:hit} %}
+        {% elseif 'metadata' in hit.datatypes or hit.class == 'METADATA' %}
+            {% include 'partials/search/result/metadata/result_metadata.html.twig' with {hit:hit, counter: loop.index0} %}
+        {% elseif 'metadata' in hit.datatypes or hit.class == "OPENDATA" %}
             {% include 'partials/search/result/opendata/result_opendata.html.twig' with {hit:hit, counter: loop.index0} %}
         {% endif %}
     {% endif %}

@@ -1,3 +1,5 @@
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+
 {# FactSheet #}
 {% set map = theme_var('map') %}
 
@@ -67,7 +69,7 @@
         {# BAW Auftrag #}
             {% include 'partials/detail/metadata/parts/factsheet/factsheet_aggregate_data_set_name.html.twig' ignore missing %}
         {# Kontakt #}
-            {{ hit_macros.render_contact_facts("", contactRefs|sortContacts(sortContactByType), sortAddressTyp, false, addressUnlink) }}
+            {{ hit_macros.render_contact_facts("", contactRefs|sortContacts(sortContactByType)|slice(0, 1), sortAddressTyp, false, addressUnlink) }}
         </div>
         {# Zeige in Karte #}
         {% include 'partials/detail/metadata/parts/factsheet/factsheet_preview.html.twig' %}

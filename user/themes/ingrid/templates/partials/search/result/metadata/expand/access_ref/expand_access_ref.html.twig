@@ -1,3 +1,5 @@
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+
 {% if access|length > 0 %}
     <div class="sub-section">
         {{ hit_macros.render_fact_title("SEARCH_RESULT.INFO_ACCESS_URL"|t, access|length) }}

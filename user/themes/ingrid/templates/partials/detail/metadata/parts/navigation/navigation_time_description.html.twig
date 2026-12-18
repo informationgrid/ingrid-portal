@@ -1,3 +1,5 @@
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+
 {# Zeitbezug #}
 <div class="accordion-content {% if not hasTimeData and not hasTimeResource %}is-hidden{% endif %}" data-tab-content role="tabpanel" aria-hidden="true" aria-labelledby="{{ hash_description }}-accordion-label" id="{{ hash_description }}-accordion">
     <div class="boxes">

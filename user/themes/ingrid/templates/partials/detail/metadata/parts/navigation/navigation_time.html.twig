@@ -1,3 +1,5 @@
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+
 {% if hasTime and hasTimeResource %}
     <li class="accordion-item" data-accordion-item>
         <a href="#{{ hash_time }}" class="accordion-title js-anchor-target" aria-controls="{{ hash_time }}-accordion" role="tab" id="{{ hash_time }}-accordion-label">

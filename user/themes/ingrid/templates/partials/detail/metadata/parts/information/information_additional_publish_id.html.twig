@@ -1,3 +1,5 @@
+{% import 'macros/hit_macros.html.twig' as hit_macros %}
+
 {# Veröffentlichung #}
 {% if infoRefs_additional.publishId %}
     {% set publishId = "SEARCH_DETAIL.T01_OBJECT_PUBLISH_ID_" ~ infoRefs_additional.publishId|upper %}
